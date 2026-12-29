@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { track } from "@/lib/analytics";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { requestDemo } from "@/app/contact/actions";
@@ -31,6 +32,7 @@ export default function DemoForm() {
     try {
       const res = await requestDemo(data);
       setStatus(res.ok ? "sent" : "failed");
+      if (res.ok) track("generate_lead", { company_size: data.size, interest: data.interest });
     } catch {
       setStatus("failed");
     }
