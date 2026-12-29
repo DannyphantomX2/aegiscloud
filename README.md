@@ -78,7 +78,7 @@ Desktop was measured on 28 December 2026, before the CMS and analytics changes.
 - Demo requests are not delivered or stored. Only company size and area of interest are logged.
 - The Content-Security-Policy restricts framing only, not scripts.
 - The preview secret is passed in the URL, so treat preview links as private.
-- `npm audit` reported vulnerabilities in the Studio dependencies that are not yet reviewed.
+- The Studio still has moderate `npm audit` findings in its tooling dependencies.
 - The form has no spam protection or rate limiting.
 
 ## Future improvements
